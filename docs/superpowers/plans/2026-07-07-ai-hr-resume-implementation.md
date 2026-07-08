@@ -253,12 +253,13 @@ import { describe, expect, it } from "vitest";
 import {
   aiToolchain,
   contact,
-  forbiddenPublicTerms,
   forentxFunnel,
   jianzhiFunnel,
   metrics,
   publicPageText,
 } from "./resume";
+
+const forbiddenPublicTerms = ["DeerCall", "DeepSeek", "Manus"];
 
 describe("resume data", () => {
   it("calculates ForentX recruiting metrics from approved data", () => {
@@ -336,8 +337,6 @@ export const contact = {
 };
 
 export const aiToolchain = ["Codex", "Claude Code", "ChatGPT", "Gemini", "OpenClaw"];
-
-export const forbiddenPublicTerms = ["DeerCall", "DeepSeek", "Manus"];
 
 export const forentxFunnel: FunnelStep[] = [
   { label: "触达 / 简历池", value: 381, note: "AI、研发、海外岗位候选人池" },
@@ -938,6 +937,7 @@ git commit -m "feat: add recruiting dashboard and case studies"
 - 创建：`src/components/Toolchain.tsx`
 - 创建：`src/components/Timeline.tsx`
 - 创建：`src/components/ContactPanel.tsx`
+- 创建：`src/components/ContactPanel.test.tsx`
 - 修改：`src/App.tsx`
 - 修改：`src/styles.css`
 - 修改：`STATE.md`
@@ -1087,6 +1087,15 @@ export function ContactPanel() {
 }
 ```
 
+- [ ] **步骤 3a：先写联系方式组件测试**
+
+创建 `src/components/ContactPanel.test.tsx`，验证：
+
+- 初始渲染时 DOM 不包含邮箱、手机号、微信。
+- 点击“显示联系方式”后三者可见。
+- 再次点击隐藏后三者不可见。
+- 点击复制按钮会调用 mock `navigator.clipboard.writeText`。
+
 - [ ] **步骤 4：将最终区块接入 `App.tsx`**
 
 ```tsx
@@ -1143,7 +1152,7 @@ export function App() {
 npm test
 npm run lint
 npm run build
-rg -n "DeerCall|DeepSeek|Manus" src index.html
+rg -n -i "DeerCall|DeepSeek|Manus" src index.html public dist --glob "!**/*.test.*" --glob "!**/__tests__/**" --glob "!node_modules/**"
 ```
 
 预期：
@@ -1156,10 +1165,11 @@ rg -n "DeerCall|DeepSeek|Manus" src index.html
 继续运行：
 
 ```bash
-rg -n "trionn.com|cdn.trionn|DeerCall|DeepSeek|Manus" src index.html package.json
+rg -n -i "trionn|trionn\\.com|cdn\\.trionn" src index.html public dist package.json package-lock.json vite.config.* --glob "!node_modules/**"
+rg -n "597638162@qq\\.com|136[ -]?9123[ -]?2973|timtimtimyeah" src dist --glob "!src/data/resume.ts" --glob "!**/*.test.*"
 ```
 
-预期：没有匹配结果。
+预期：没有匹配结果。禁用词可以出现在测试和文档中，但不能出现在运行时代码、构建产物或初始页面文本中。
 
 - [ ] **步骤 7：运行浏览器验证**
 
