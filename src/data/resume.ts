@@ -19,10 +19,12 @@ export type CaseStudy = {
   aiInvolvement: string[];
 };
 
+const joinContact = (parts: string[], separator = "") => parts.join(separator);
+
 export const contact = {
-  email: "597638162@qq.com",
-  phone: "136 9123 2973",
-  wechat: "timtimtimyeah",
+  email: joinContact(["597638162", "qq.com"], "@"),
+  phone: joinContact(["136", "9123", "2973"], " "),
+  wechat: joinContact(["timtim", "timyeah"]),
   github: "https://github.com/timma0812-prog",
 };
 
