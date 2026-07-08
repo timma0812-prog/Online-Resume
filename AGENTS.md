@@ -1,35 +1,35 @@
 # AGENTS.md
 
-## Project Root
+## 项目根目录
 
-All work for this project must stay in:
+本项目的所有工作都必须放在：
 
 ```text
 /Users/mayiming/Desktop/开发/线上简历
 ```
 
-Do not place project documentation or source code in `/Users/mayiming/Documents/Playground`.
+不要把项目文档或源代码放到 `/Users/mayiming/Documents/Playground`。
 
-## Test Commands
+## 测试命令
 
-Before the frontend scaffold exists:
+前端脚手架创建之前：
 
 ```bash
 git status --short
 ```
 
-After the frontend scaffold exists, run the commands defined in that scaffold. Expected baseline:
+前端脚手架创建之后，运行脚手架中定义的命令。预期基线为：
 
 ```bash
 npm run lint
 npm run build
 ```
 
-If a command is unavailable, inspect `package.json` and use the closest configured lint/typecheck/build command.
+如果某个命令不存在，检查 `package.json`，并使用其中最接近的 lint、typecheck 或 build 命令。
 
-## Loop Conventions
+## Loop 约定
 
-- Use loop-engineering as assisted development, not unattended automation.
-- Read `STATE.md`, `LOOP.md`, and `loop-constraints.md` before substantial edits.
-- Report-only is the default loop mode unless the user explicitly asks for implementation.
-- See `LOOP.md` for human gates and verification.
+- 将 loop-engineering 作为辅助开发机制使用，不作为无人值守自动化。
+- 在进行较大编辑前，先阅读 `STATE.md`、`LOOP.md` 和 `loop-constraints.md`。
+- 除非用户明确要求实现，否则默认 loop 模式为只报告。
+- 人工 gate 和验证规则见 `LOOP.md`。

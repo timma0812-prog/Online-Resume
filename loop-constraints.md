@@ -1,48 +1,54 @@
-# Loop Constraints
+# Loop 约束
 
-> Add rules below with `/constraints <rule>` in your agent.
-> The `loop-constraints` skill reads this file at the start of every run.
-> Constraints here are **binding** — the agent MUST follow them.
+> 在 agent 中使用 `/constraints <rule>` 添加规则。
+> `loop-constraints` 技能会在每次运行开始时读取本文件。
+> 这里的约束是**强制性的**，agent 必须遵守。
 
-## Push & Merge
-- Don't push before telling me
-- Never auto-merge to main without human approval
-- Always create a draft PR first; let me review before marking ready
+## 推送与合并
 
-## Paths
-- Never edit .env, .env.*, auth/, payments/, secrets/, credentials/
-- Never edit infrastructure configs without human approval
-- Project docs and code must stay under `/Users/mayiming/Desktop/开发/线上简历`
-- Do not create project docs or source code under `/Users/mayiming/Documents/Playground`
-- The only approved external source reference is `/Users/mayiming/Desktop/Resume/最新/马一鸣 - 北京大学 - 昆士兰大学73.pdf`
+- 在告知我之前不要 push。
+- 未经人工批准，绝不自动合并到 main。
+- 始终先创建 draft PR；由我 review 后再标记为 ready。
 
-## Code
-- Always run tests before proposing a fix
-- Never disable tests to make CI green
-- Never refactor unrelated code — one fix per run
-- Max 3 fix attempts per item; escalate after
-- Enforce the attempt limit mechanically: log each try to `loop-ledger.json` and run `loop-context --check` before retrying (see the `loop-guard` skill)
-- Build the public resume as a frontend project inside this repository only
-- Keep resume data in structured local data files, not scattered hardcoded labels
-- Do not add heavy charting dependencies unless a lightweight CSS/SVG implementation cannot meet the design
-- Verify desktop and mobile rendering before claiming completion
+## 路径
 
-## Resume Content Safety
-- Do not expose phone, WeChat, or email as raw visible text on initial page load
-- Contact details may appear only after an explicit contact reveal interaction
-- Do not include candidate names, supplier details, salaries, contracts, or confidential internal company details
-- Use `DeerRecall` and `HR agent` for ForentX projects
-- Never show `DeerCall` in the public resume
-- Do not include `DeepSeek` or `Manus` in AI Toolchain
-- Chinese is the main language; English is used only for key titles and module labels
+- 绝不编辑 `.env`、`.env.*`、`auth/`、`payments/`、`secrets/`、`credentials/`。
+- 未经人工批准，绝不编辑基础设施配置。
+- 项目文档和代码必须保留在 `/Users/mayiming/Desktop/开发/线上简历` 下。
+- 不要在 `/Users/mayiming/Documents/Playground` 下创建项目文档或源代码。
+- 唯一允许的外部源文件引用是 `/Users/mayiming/Desktop/Resume/最新/马一鸣 - 北京大学 - 昆士兰大学73.pdf`。
 
-## Communication
-- Always tell me what you're about to do before doing it
-- Never close an issue or PR without my approval
+## 代码
 
-## Budget
-- If token spend hits 80% of daily cap, switch to report-only
-- If loop-pause-all is active, exit immediately
+- 提出修复前必须先运行测试。
+- 绝不为了让 CI 变绿而禁用测试。
+- 绝不重构无关代码；每次运行只处理一个修复。
+- 每个问题最多尝试修复 3 次，超过后升级给人工处理。
+- 必须机械执行尝试次数限制：每次尝试都记录到 `loop-ledger.json`，重试前运行 `loop-context --check`（见 `loop-guard` 技能）。
+- 公开简历必须作为本仓库内的前端项目构建。
+- 简历数据必须保存在结构化本地数据文件中，不要分散硬编码在视觉标签里。
+- 除非轻量 CSS/SVG 实现无法满足设计，否则不要添加重型图表依赖。
+- 声称完成前必须验证桌面端和移动端渲染。
+
+## 简历内容安全
+
+- 页面初始加载时，不要将手机号、微信或邮箱作为原始可见文本暴露。
+- 联系方式只能在明确的联系方式展开交互后显示。
+- 不要包含候选人姓名、供应商细节、薪资、合同或公司内部机密细节。
+- ForentX 项目使用 `DeerRecall` 和 `HR agent`。
+- 公开简历中绝不展示 `DeerCall`。
+- AI Toolchain 中不要包含 `DeepSeek` 或 `Manus`。
+- 中文为主语言；英文只用于关键标题和模块标签。
+
+## 沟通
+
+- 执行前始终告诉我你准备做什么。
+- 未经我批准，绝不关闭 issue 或 PR。
+
+## 预算
+
+- 如果 token 消耗达到每日上限的 80%，切换为只报告模式。
+- 如果 `loop-pause-all` 已激活，立即退出。
 
 ---
-<!-- Add your own rules below. Use plain English. The loop reads this verbatim. -->
+<!-- 在下方添加你自己的规则。使用自然语言。loop 会逐字读取。 -->

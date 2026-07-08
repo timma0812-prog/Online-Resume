@@ -1,8 +1,8 @@
-# Loop Run Log — AI HR Online Resume
+# Loop 运行日志 — AI HR 线上简历
 
-Append one entry per run. Prune entries older than 30 days.
+每次运行追加一条记录。清理 30 天以前的记录。
 
-## Format
+## 格式
 
 ```json
 {
@@ -17,9 +17,9 @@ Append one entry per run. Prune entries older than 30 days.
 }
 ```
 
-## Recent Runs
+## 最近运行
 
-<!-- Loop appends below this line -->
+<!-- Loop 会在此行下方追加记录 -->
 
 ```json
 {

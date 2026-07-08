@@ -1,50 +1,50 @@
-# Safety Policy — AI HR Online Resume
+# 安全策略 — AI HR 线上简历
 
-## Public Data Boundary
+## 公开数据边界
 
-This project builds a public-facing resume site. Treat all resume content as public unless a rule below says it must stay hidden.
+本项目构建的是公开可访问的简历网站。除非下方规则明确要求隐藏，否则应将所有简历内容视为公开内容。
 
-Allowed public content:
+允许公开的内容：
 
-- Aggregated recruiting metrics approved in `docs/superpowers/specs/2026-07-07-ai-hr-resume-design.md`.
-- Public company and role names already present in the approved resume.
-- Public GitHub link.
-- AI project names approved by the user: `DeerRecall` and `HR agent`.
+- `docs/superpowers/specs/2026-07-07-ai-hr-resume-design.md` 中批准的聚合招聘指标。
+- 已批准简历中出现过的公开公司名和职位名。
+- 公开 GitHub 链接。
+- 用户批准的 AI 项目名称：`DeerRecall` 和 `HR agent`。
 
-Restricted content:
+受限内容：
 
-- Candidate names or identifying details.
-- Supplier details.
-- Salary, offer package, contract, or negotiation details.
-- Internal approval rules, legal review details, or confidential company process details.
-- Raw phone, WeChat, or email on initial page load.
+- 候选人姓名或可识别候选人身份的细节。
+- 供应商细节。
+- 薪资、Offer package、合同或谈判细节。
+- 内部审批规则、法务审核细节或公司内部机密流程细节。
+- 页面初始加载时直接展示的手机号、微信或邮箱。
 
-## Contact Display
+## 联系方式展示
 
-Phone, WeChat, and email may exist in local structured data so the contact reveal can work.
+手机号、微信和邮箱可以存在于本地结构化数据中，以便联系方式展开功能工作。
 
-They must not be visible on initial page load. They may appear only after the user clicks the contact reveal action.
+它们不能在页面初始加载时可见。只有用户点击联系方式展开操作后，才可以显示。
 
-## Forbidden Public Terms
+## 禁止公开出现的词
 
-The public site must not contain:
+公开网站不得包含：
 
 - `DeerCall`
 - `DeepSeek`
 - `Manus`
 
-These terms may appear only in tests or project documentation that enforce the ban.
+这些词只允许出现在用于执行禁用规则的测试或项目文档中。
 
-## Deployment Gate
+## 部署 Gate
 
-Do not publish, deploy, push, or share a public URL without explicit human approval.
+未经明确人工批准，不要发布、部署、推送或分享公开 URL。
 
-## Auto-Merge Policy
+## 自动合并策略
 
-Auto-merge is disabled. All code changes require human review before merge or external publication.
+禁用自动合并。所有代码变更在合并或对外发布前都需要人工 review。
 
-## MCP / Connector Policy
+## MCP / 连接器策略
 
-No MCP connector is required for this project during L1 assisted development.
+本项目在 L1 辅助开发阶段不需要 MCP 连接器。
 
-If connectors are added later, use read-only permissions unless the user explicitly approves write access.
+如果后续添加连接器，除非用户明确批准写入权限，否则只能使用只读权限。

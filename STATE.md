@@ -1,48 +1,48 @@
-# Loop State — AI HR Online Resume
+# Loop 状态 — AI HR 线上简历
 
-Last run: 2026-07-07 15:35 Asia/Shanghai
+最近运行：2026-07-07 15:35 Asia/Shanghai
 
-## Current Objective
+## 当前目标
 
-Build a public web resume for Ma Yiming under:
+在以下目录构建马一鸣的公开版 Web 线上简历：
 
 ```text
 /Users/mayiming/Desktop/开发/线上简历
 ```
 
-The resume should position him as:
+这份简历应将他定位为：
 
 ```text
 马一鸣 · AI-native Recruiting Lead
 AI 型招聘负责人｜技术招聘、海外团队、招聘自动化强交付
 ```
 
-## Completed
+## 已完成
 
-- Moved the approved design spec into this project folder.
-- Initialized this folder as an independent Git repository.
-- Ran `npx @cobusgreyling/loop-init . --pattern daily-triage --tool codex`.
-- Replaced generic loop template content with project-specific scope and gates.
+- 已将确认后的设计规格移动到本项目文件夹。
+- 已将本文件夹初始化为独立 Git 仓库。
+- 已运行 `npx @cobusgreyling/loop-init . --pattern daily-triage --tool codex`。
+- 已用项目专用的范围和 gate 替换通用 loop 模板内容。
 
-## High Priority
+## 高优先级
 
-- Create the implementation plan under `docs/superpowers/plans/`.
-- Scaffold the frontend project in this folder only.
-- Build the A+B hybrid visual direction:
-  - Command Center hero.
-  - Executive Portfolio body.
-- Keep contact information hidden until the user clicks the contact action.
+- 在 `docs/superpowers/plans/` 下创建实现计划。
+- 只在本文件夹内创建前端项目脚手架。
+- 构建 A+B 混合视觉方向：
+  - Command Center 首屏。
+  - Executive Portfolio 主体。
+- 在用户点击联系方式操作前，保持联系方式隐藏。
 
-## Watch List
+## 观察列表
 
-- Do not place project files back in `/Users/mayiming/Documents/Playground`.
-- Do not show `DeerCall`; the correct ForentX project names are `DeerRecall` and `HR agent`.
-- Do not include `DeepSeek` or `Manus` in AI Toolchain.
-- Do not expose confidential company, candidate, supplier, salary, or contract details.
+- 不要把项目文件放回 `/Users/mayiming/Documents/Playground`。
+- 不要展示 `DeerCall`；ForentX 项目的正确名称是 `DeerRecall` 和 `HR agent`。
+- 不要在 AI Toolchain 中包含 `DeepSeek` 或 `Manus`。
+- 不要暴露公司、候选人、供应商、薪资或合同相关机密细节。
 
-## Recent Noise
+## 近期噪音
 
-- The earlier design spec commit exists in `/Users/mayiming/Documents/Playground` history. The active project root is now `/Users/mayiming/Desktop/开发/线上简历`.
+- 较早的设计规格提交存在于 `/Users/mayiming/Documents/Playground` 历史中。当前有效项目根目录是 `/Users/mayiming/Desktop/开发/线上简历`。
 
 ---
-Run log: 2026-07-07 15:35 | moved spec into new project root | initialized loop-engineering scaffold | 0 escalations
+运行日志：2026-07-07 15:35 | 已将规格移动到新项目根目录 | 已初始化 loop-engineering 脚手架 | 0 次升级处理

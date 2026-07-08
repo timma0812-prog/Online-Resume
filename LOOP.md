@@ -1,86 +1,88 @@
-# Loop Configuration — AI HR Online Resume
+# Loop 配置 — AI HR 线上简历
 
-## Purpose
+## 目的
 
-Use loop-engineering as the execution guardrail for building Ma Yiming's public AI HR online resume.
+使用 loop-engineering 作为执行护栏，构建马一鸣的公开版 AI HR 线上简历。
 
-The loop keeps durable project memory, constraints, budget, and verification records so the implementation does not drift from the approved resume positioning.
+这个 loop 会保存持久化的项目记忆、约束、预算和验证记录，避免实现过程偏离已经确认的简历定位。
 
-## Scope
+## 范围
 
-Project root:
+项目根目录：
 
 ```text
 /Users/mayiming/Desktop/开发/线上简历
 ```
 
-All project documentation and code must live under this folder.
+所有项目文档和代码都必须放在这个文件夹下。
 
-Allowed source reference outside the project:
+项目外唯一允许引用的源文件：
 
 ```text
 /Users/mayiming/Desktop/Resume/最新/马一鸣 - 北京大学 - 昆士兰大学73.pdf
 ```
 
-Do not create project code or project docs in `/Users/mayiming/Documents/Playground`.
+不要在 `/Users/mayiming/Documents/Playground` 中创建项目代码或项目文档。
 
-## Active Loop
+## 当前 Loop
 
-| Pattern | Cadence | Status | Prompt |
+| 模式 | 频率 | 状态 | 提示词 |
 |---------|---------|--------|--------|
-| Daily Triage | Manual / on demand | L1 report-only during build | `Run $loop-triage. Read STATE.md and loop-constraints.md. Update STATE.md. Do not auto-fix.` |
+| Daily Triage | 手动 / 按需 | 构建期间 L1 只报告 | `运行 $loop-triage。读取 STATE.md 和 loop-constraints.md。更新 STATE.md。不要自动修复。` |
 
-This project is not approved for unattended automation. Use loop-engineering here as an assisted development discipline.
+本项目未批准无人值守自动化。这里使用 loop-engineering 是为了保持辅助开发纪律。
 
-## Human Gates
+## 人工 Gate
 
-Human approval is required before:
+以下动作需要人工批准：
 
-- Publishing or deploying the site externally.
-- Exposing full phone, WeChat, or email on page load.
-- Changing approved positioning away from "AI-native Recruiting Lead / AI 型招聘负责人".
-- Adding company-sensitive data, salary data, candidate data, supplier data, contract details, or internal confidential details.
-- Marking a PR ready, merging, pushing, or deleting project files.
+- 对外发布或部署网站。
+- 在页面初始加载时暴露完整手机号、微信或邮箱。
+- 将已确认定位从 “AI-native Recruiting Lead / AI 型招聘负责人” 改成其他方向。
+- 添加公司敏感数据、薪资数据、候选人数据、供应商数据、合同细节或内部机密细节。
+- 将 PR 标记为 ready、合并、推送，或删除项目文件。
 
-## Worktrees
+## Worktree
 
-Use this project root as the working tree unless a future task explicitly needs isolation.
+除非未来任务明确需要隔离，否则使用当前项目根目录作为工作树。
 
-For any L2 assisted fix loop:
+对于任何 L2 辅助修复 loop：
 
-- One issue per branch/worktree.
-- Max three fix attempts per issue.
-- A verifier pass must run before claiming completion.
+- 每个分支或 worktree 只处理一个问题。
+- 每个问题最多尝试修复三次。
+- 在声称完成前必须通过验证者检查。
 
-## MCP / Connectors
+## MCP / 连接器
 
-MCP connectors are not required for this project during L1 assisted development.
+本项目在 L1 辅助开发阶段不需要 MCP 连接器。
 
-If connectors are added later, use read-only permissions by default. Any write-capable connector requires human approval before use.
+如果后续添加连接器，默认使用只读权限。任何具备写入能力的连接器都必须先获得人工批准。
 
-## Verification
+## 验证
 
-Before handoff:
+交付前必须满足：
 
-- Package install succeeds.
-- Lint/typecheck succeeds if configured.
-- Production build succeeds.
-- Desktop screenshot reviewed.
-- Mobile screenshot reviewed.
-- Contact reveal works and raw contact details are hidden before click.
-- Charts match approved data in the design spec.
-- Page contains no `DeerCall`, `DeepSeek`, or `Manus`.
+- 依赖安装成功。
+- 如果配置了 lint 或 typecheck，则必须通过。
+- 生产构建成功。
+- 桌面端截图已检查。
+- 移动端截图已检查。
+- 联系方式展开功能可用，并且点击前原始联系方式处于隐藏状态。
+- 图表与设计规格中的已批准数据一致。
+- 页面不包含 `DeerCall`、`DeepSeek` 或 `Manus`。
 
-## Budget
+## 预算（Budget / token caps / kill switch）
 
-- Max sub-agent spawns per manual run: 3.
-- Switch to report-only if the implementation is blocked or if three consecutive fixes fail.
-- Record meaningful runs in `loop-run-log.md`.
+- 每次手动运行最多派生 3 个 sub-agent。
+- token caps 由 `loop-budget.md` 管理。
+- kill switch 使用 `loop-pause-all`。
+- 如果实现被阻塞，或连续三次修复失败，切换为只报告模式。
+- 有意义的运行记录写入 `loop-run-log.md`。
 
-## Primary Artifacts
+## 主要产物
 
-- Design spec: `docs/superpowers/specs/2026-07-07-ai-hr-resume-design.md`
-- Implementation plan: `docs/superpowers/plans/2026-07-07-ai-hr-resume-implementation.md`
-- State: `STATE.md`
-- Constraints: `loop-constraints.md`
-- Run log: `loop-run-log.md`
+- 设计规格：`docs/superpowers/specs/2026-07-07-ai-hr-resume-design.md`
+- 实现计划：`docs/superpowers/plans/2026-07-07-ai-hr-resume-implementation.md`
+- 状态：`STATE.md`
+- 约束：`loop-constraints.md`
+- 运行日志：`loop-run-log.md`

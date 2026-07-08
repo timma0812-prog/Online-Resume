@@ -1,252 +1,252 @@
-# AI HR Online Resume Design
+# AI HR 线上简历设计规格
 
-Date: 2026-07-07
-Owner: Ma Yiming
-Project type: Public web resume
-Primary audience: HR screeners, interviewers, AI/HR/recruiting hiring managers
+日期：2026-07-07
+负责人：马一鸣
+项目类型：公开版 Web 简历
+主要受众：HR 筛选者、面试官、AI/HR/招聘岗位负责人
 
-## Goal
+## 目标
 
-Build a public web resume that positions Ma Yiming as an AI-native Recruiting Lead with strong recruiting delivery capability.
+构建一份公开版 Web 简历，将马一鸣定位为具备强招聘交付能力的 AI-native Recruiting Lead。
 
-The page must make a reviewer understand three things quickly:
+页面必须让审核者快速理解三件事：
 
-1. This candidate is an AI-type HR and recruiting lead, not only an AI tool user.
-2. The candidate has measurable delivery results in AI, R&D, and overseas team hiring.
-3. The candidate can turn HR work into data-driven, automated, agent-assisted workflows.
+1. 这个候选人是 AI 型 HR / 招聘负责人，不只是 AI 工具使用者。
+2. 这个候选人在 AI、研发和海外团队招聘上有可量化的交付结果。
+3. 这个候选人能把 HR 工作转化为数据驱动、自动化、agent 辅助的工作流。
 
-## Non-goals
+## 非目标
 
-- Do not expose private candidate, supplier, salary, contract, or internal company details.
-- Do not make the page look like a product landing page at the expense of resume readability.
-- Do not make a full bilingual site. Use Chinese as the main language with selected English module titles.
-- Do not over-emphasize AI tools over recruiting results.
+- 不暴露候选人、供应商、薪资、合同或公司内部机密细节。
+- 不让页面为了像产品落地页而牺牲简历可读性。
+- 不制作完整中英双语站点。中文为主，关键模块标题使用英文。
+- 不让 AI 工具展示盖过招聘结果。
 
-## Visual Direction
+## 视觉方向
 
-Use a hybrid direction:
+使用混合方向：
 
-- Hero: "AI Recruiting Command Center" style. Dark, technical, dashboard-like, high first-impression impact.
-- Body: "Executive Portfolio" style. Light, structured, readable, credible for HR screening.
+- 首屏：`AI Recruiting Command Center` 风格。深色、技术感、仪表盘化，强调第一眼冲击力。
+- 主体：`Executive Portfolio` 风格。浅色、结构化、可读，适合 HR 筛选时快速理解和建立可信度。
 
-The first screen should feel AI-native and data-rich. The rest of the page should read like a senior, public-facing resume with clear sections, restrained typography, and verifiable business outcomes.
+首屏应体现 AI-native 和数据感。向下阅读时，页面应像一份高级、公开、可信的简历，具备清晰区块、克制排版和可验证业务结果。
 
-## Hero Content
+## 首屏内容
 
-Primary title:
+主标题：
 
 ```text
 马一鸣 · AI-native Recruiting Lead
 ```
 
-Chinese subtitle:
+中文副标题：
 
 ```text
 AI 型招聘负责人｜技术招聘、海外团队、招聘自动化强交付
 ```
 
-Value statement:
+价值表达：
 
 ```text
 把 AI 嵌入招聘漏斗、候选人评估、Offer 流程与入职自动化，在 AI / 研发 / 海外岗位中完成可量化交付。
 ```
 
-Hero metrics:
+首屏指标：
 
-- 77: 近两段入职交付
-- 57: ForentX 入职
-- 14 天: ForentX 平均招聘周期
-- 70%: ForentX HR 工作流提效
-- 95%: ForentX Offer 到入职转化
+- 77：近两段入职交付
+- 57：ForentX 入职
+- 14 天：ForentX 平均招聘周期
+- 70%：ForentX HR 工作流提效
+- 95%：ForentX Offer 到入职转化
 
-## Page Structure
+## 页面结构
 
 1. Hero / Command Center
-   - Identity, positioning, delivery metrics, primary actions.
-   - Actions: 联系我, 查看 GitHub, 下载 PDF 简历, 查看 AI 项目.
+   - 身份、定位、交付指标和主要操作。
+   - 操作：联系我、查看 GitHub、下载 PDF 简历、查看 AI 项目。
 
 2. Recruiting Delivery Dashboard
-   - Compare ForentX and Beijing Jianzhi Robotics.
-   - Use funnel, KPI cards, and short callouts.
+   - 对比 ForentX 和北京鉴智机器人。
+   - 使用漏斗图、KPI 卡片和简短结论。
 
 3. Case Study: ForentX / 一起住好房
-   - Time range: 2025.07-2026.07.
-   - Scope: AI agent team, PM, R&D, new media operations, overseas team.
-   - Key roles: AI agent application engineer, AI product manager, FDE, frontend/backend engineer, overseas sales.
-   - Channels: Boss, JobsDB, referrals, GitHub, Douyin, Xiaohongshu.
-   - Results:
-     - 381 total sourced/touched candidates.
-     - 280 effective resumes, where "effective resume" equals initial screening pass.
-     - 261 interviews.
-     - 60 offers.
-     - 57 onboarded.
-     - 14-day average hiring cycle.
-     - 70% manual time reduction / efficiency improvement.
-   - AI involvement:
-     - Resume search.
-     - Contact extraction.
-     - Resume analysis.
-     - Interview analysis.
-     - Onboarding automation.
-     - Recruiting decision support.
+   - 时间范围：2025.07-2026.07。
+   - 范围：AI agent 团队、PM、研发、新媒体运营、海外团队。
+   - 关键岗位：AI agent 应用工程师、AI 产品经理、FDE、前后端工程师、海外销售。
+   - 渠道：Boss、JobsDB、内推、GitHub、抖音、小红书。
+   - 结果：
+     - 总触达 / 简历池 381 人。
+     - 有效简历 280 人，其中“有效简历”等同于初筛通过。
+     - 面试 261 人。
+     - Offer 60 人。
+     - 入职 57 人。
+     - 平均招聘周期 14 天。
+     - 人工时间节省 / 效率提升 70%。
+   - AI 介入：
+     - 简历搜索。
+     - 联系方式拉取。
+     - 简历分析。
+     - 面试分析。
+     - 入职自动化。
+     - 招聘决策支持。
 
 4. AI Projects
-   - DeerRecall: AI recruiting workbench / talent recall and resume analysis.
-   - HR agent: Offer workflow, approval fields, email templates, AI assistant modules.
-   - Show these as real project names.
-   - Do not use "DeerCall" anywhere in the public page.
+   - DeerRecall：AI 招聘工作台 / 人才召回与简历分析。
+   - HR agent：Offer 流程、审批字段、邮件模板、AI 助手模块。
+   - 作为真实项目名展示。
+   - 公开页面中不要使用 `DeerCall`。
 
-5. Case Study: Beijing Jianzhi Robotics
-   - Time range: 2024.12-2025.07.
-   - Scope: algorithm engineers, data annotation, data calibration, hardware engineers.
-   - Channels: Boss, Maimai, Liepin.
-   - Results:
-     - 579 total sourced/touched candidates.
-     - 357 effective resumes.
-     - 150 interviews.
-     - 31 offers.
-     - 20 onboarded.
-     - 21-day average hiring cycle.
-     - Approx. 5% effective-resume-to-onboarding conversion, calculated as 20 / 357.
-     - 30% manual time reduction / efficiency improvement.
-   - AI/data involvement:
-     - Resume recognition.
-     - Resume screening.
+5. Case Study: 北京鉴智机器人
+   - 时间范围：2024.12-2025.07。
+   - 范围：算法工程师、数据标注、数据标定、硬件工程师。
+   - 渠道：Boss、脉脉、猎聘。
+   - 结果：
+     - 总触达 / 简历池 579 人。
+     - 有效简历 357 人。
+     - 面试 150 人。
+     - Offer 31 人。
+     - 入职 20 人。
+     - 平均招聘周期 21 天。
+     - 有效简历到入职转化率约 5%，按 20 / 357 计算。
+     - 人工时间节省 / 效率提升 30%。
+   - AI / 数据化介入：
+     - 简历识别。
+     - 简历筛选。
 
 6. AI Toolchain
-   - Use this as a support module, not the main story.
-   - Tools to show: Codex, Claude Code, ChatGPT, Gemini, OpenClaw.
-   - Positioning:
-     - Vibe Coding.
-     - Agent workflow.
-     - Data thinking.
-     - HR automation.
-   - "200M+ tokens/day" may appear as a small supporting label, not a hero metric.
+   - 作为支撑模块展示，不作为主线。
+   - 展示工具：Codex、Claude Code、ChatGPT、Gemini、OpenClaw。
+   - 定位：
+     - Vibe Coding。
+     - Agent workflow。
+     - Data thinking。
+     - HR automation。
+   - `200M+ tokens/day` 可作为小型辅助标签出现，不作为首屏主指标。
 
 7. Experience Timeline
-   - Focus on ForentX and Beijing Jianzhi Robotics first.
-   - Include earlier experience only in condensed timeline form.
-   - Keep Kuaishou Kling AI as a relevant AI/product signal, not a competing main story.
+   - 优先聚焦 ForentX 和北京鉴智机器人。
+   - 更早经历只用压缩时间线展示。
+   - 快手可灵 AI 作为相关 AI / 产品信号保留，不与主线竞争。
 
 8. Education and Background
-   - Peking University, Guanghua School of Management, Marketing.
-   - University of Queensland, BEL Faculty, Professional Accounting.
-   - Overseas background shown moderately through education and overseas recruiting case content.
+   - 北京大学，光华管理学院，市场营销。
+   - 昆士兰大学，BEL 学院，专业会计。
+   - 海外背景通过教育和海外招聘案例适度体现。
 
 9. Contact
-   - Buttonized public-contact pattern.
-   - Default page does not expose phone, WeChat, or email as raw visible text.
-   - Contact button reveals email, phone, and WeChat with copy actions.
-   - GitHub button links to: https://github.com/timma0812-prog
-   - PDF resume download action should be included if a public-safe PDF is available.
+   - 使用按钮化的公开联系方式模式。
+   - 页面默认不直接暴露手机号、微信或邮箱。
+   - 点击联系方式按钮后展示邮箱、手机号、微信，并支持复制。
+   - GitHub 按钮链接到：https://github.com/timma0812-prog
+   - 如果有公开安全版本 PDF 简历，则应包含 PDF 简历下载操作。
 
-## Chart and Data Requirements
+## 图表与数据要求
 
-Charts should be visually clear and explain their denominator.
+图表必须清晰，并解释分母口径。
 
-Recommended charts:
+推荐图表：
 
-- ForentX funnel: 381 -> 280 -> 261 -> 60 -> 57.
-- Beijing Jianzhi funnel: 579 -> 357 -> 150 -> 31 -> 20.
-- Case comparison cards:
-  - Candidate pool.
-  - Effective resumes.
-  - Interviews.
-  - Offers.
-  - Onboards.
-  - Average hiring cycle.
-  - Efficiency lift.
-- AI workflow coverage map:
-  - Search -> Extract -> Analyze -> Interview -> Offer -> Onboard -> Decision support.
-- Channel matrix:
-  - Boss, JobsDB, referral, GitHub, Douyin, Xiaohongshu, Maimai, Liepin.
+- ForentX 漏斗：381 -> 280 -> 261 -> 60 -> 57。
+- 北京鉴智机器人漏斗：579 -> 357 -> 150 -> 31 -> 20。
+- 案例对比卡：
+  - 候选人池。
+  - 有效简历。
+  - 面试。
+  - Offer。
+  - 入职。
+  - 平均招聘周期。
+  - 效率提升。
+- AI 工作流覆盖图：
+  - Search -> Extract -> Analyze -> Interview -> Offer -> Onboard -> Decision support。
+- 渠道矩阵：
+  - Boss、JobsDB、内推、GitHub、抖音、小红书、脉脉、猎聘。
 
-Data口径:
+数据口径：
 
-- ForentX total conversion: 57 / 381 ~= 15.0%.
-- ForentX offer-to-onboard conversion: 57 / 60 = 95.0%.
-- ForentX effective resume rate: 280 / 381 ~= 73.5%.
-- Beijing Jianzhi effective-resume-to-onboard conversion: 20 / 357 ~= 5.6%, display as approx. 5%.
-- Beijing Jianzhi effective resume rate: 357 / 579 ~= 61.7%.
+- ForentX 总转化率：57 / 381 ~= 15.0%。
+- ForentX Offer 到入职转化率：57 / 60 = 95.0%。
+- ForentX 有效简历率：280 / 381 ~= 73.5%。
+- 北京鉴智机器人有效简历到入职转化率：20 / 357 ~= 5.6%，展示为约 5%。
+- 北京鉴智机器人有效简历率：357 / 579 ~= 61.7%。
 
-## Interaction Requirements
+## 交互要求
 
-- Contact reveal with copy buttons.
-- Smooth section navigation.
-- GitHub external link.
-- PDF download action, if file is included in the project.
-- Charts should be static SVG/CSS or lightweight React components. No heavy chart library unless it materially improves quality.
-- The page should work as a static or single-page app and be easy to deploy.
+- 联系方式展开，并提供复制按钮。
+- 平滑区块导航。
+- GitHub 外部链接。
+- 如果项目中包含 PDF 文件，则提供 PDF 下载操作。
+- 图表应使用静态 SVG/CSS 或轻量 React 组件。除非能显著提升质量，否则不要使用重型图表库。
+- 页面应作为静态或单页应用运行，并易于部署。
 
-## Technical Direction
+## 技术方向
 
-Preferred implementation:
+推荐实现：
 
-- Create an isolated project under the workspace, e.g. `ai-hr-resume/`.
-- Use a modern frontend stack already practical for this workspace:
-  - Next.js or Vite + React.
-  - TypeScript.
-  - Componentized sections.
-  - CSS modules or a single clean stylesheet, depending on scaffold.
-- Keep data in a structured local module such as `src/data/resume.ts`.
-- Build charts from structured data rather than hardcoded visual labels.
-- Verify with local dev server and browser screenshots on desktop and mobile.
+- 在工作区中创建隔离项目，例如 `ai-hr-resume/`。
+- 使用本工作区中实用的现代前端技术栈：
+  - Next.js 或 Vite + React。
+  - TypeScript。
+  - 组件化区块。
+  - CSS modules 或单个清晰 stylesheet，取决于脚手架。
+- 将数据保存在结构化本地模块中，例如 `src/data/resume.ts`。
+- 从结构化数据生成图表，而不是把视觉标签硬编码到各处。
+- 使用本地开发服务器和浏览器截图验证桌面端与移动端。
 
-## Loop Engineering Usage
+## Loop Engineering 使用方式
 
-Use `cobusgreyling/loop-engineering` as the project execution system, not as a UI framework.
+使用 `cobusgreyling/loop-engineering` 作为项目执行系统，而不是 UI 框架。
 
-Target readiness level for this project: L1/L2 assisted development.
+本项目目标就绪等级：L1/L2 辅助开发。
 
-Planned loop artifacts in the project root:
+项目根目录中计划包含的 loop 产物：
 
-- `STATE.md`: durable project memory and current status.
-- `LOOP.md`: loop purpose, scope, cadence, human gates, verification.
-- `loop-constraints.md`: binding constraints.
-- `loop-budget.md`: token/time budget and kill switch.
-- `loop-run-log.md`: append-only execution log.
+- `STATE.md`：持久化项目记忆和当前状态。
+- `LOOP.md`：loop 目的、范围、频率、人工 gate、验证。
+- `loop-constraints.md`：强制约束。
+- `loop-budget.md`：token / 时间预算和停止开关。
+- `loop-run-log.md`：追加式运行日志。
 
-Initial scaffold command:
+初始脚手架命令：
 
 ```bash
 npx @cobusgreyling/loop-init . --pattern daily-triage --tool codex
 ```
 
-Recommended constraints:
+推荐约束：
 
-- No auto-merge.
-- No external publish/deploy without human approval.
-- Do not expose private contact data directly on page load.
-- Do not edit unrelated workspace projects.
-- Do not include candidate, supplier, salary, contract, or confidential internal details.
-- Run build/lint and visual browser verification before claiming completion.
-- Max three fix attempts per issue before escalating.
+- 不自动合并。
+- 未经人工批准，不对外发布或部署。
+- 页面初始加载时不直接暴露私密联系方式。
+- 不编辑无关工作区项目。
+- 不包含候选人、供应商、薪资、合同或公司内部机密细节。
+- 声称完成前运行 build/lint 并完成浏览器视觉验证。
+- 每个问题最多尝试修复三次，超过后升级给人工处理。
 
-Loop run log should record:
+Loop 运行日志应记录：
 
-- Design/spec creation.
-- Project scaffold.
-- Implementation pass.
-- Verification pass.
-- Any issues found and resolved.
+- 设计 / 规格创建。
+- 项目脚手架。
+- 实现过程。
+- 验证过程。
+- 发现并解决的任何问题。
 
-## Testing and Verification
+## 测试与验证
 
-Minimum verification before handoff:
+交付前的最低验证要求：
 
-- Package install succeeds.
-- Build succeeds.
-- Lint or typecheck succeeds if configured.
-- Desktop browser screenshot reviewed.
-- Mobile browser screenshot reviewed.
-- Contact reveal and copy interactions work.
-- All chart numbers match the approved data.
-- No raw phone, WeChat, or email is visible before clicking contact.
-- No "DeerCall" text appears.
-- No DeepSeek or Manus appears in AI Toolchain.
+- 依赖安装成功。
+- 构建成功。
+- 如果配置了 lint 或 typecheck，则必须通过。
+- 桌面端浏览器截图已检查。
+- 移动端浏览器截图已检查。
+- 联系方式展开和复制交互可用。
+- 所有图表数字与已批准数据一致。
+- 点击联系方式前，不可见原始手机号、微信或邮箱。
+- 不出现 `DeerCall` 文本。
+- AI Toolchain 不出现 `DeepSeek` 或 `Manus`。
 
-## Open Items Before Implementation
+## 实现前待确认事项
 
-- Whether a public-safe PDF resume should be generated or the existing PDF should be linked/downloaded.
-- Whether the project should deploy to a public host later.
-- Exact final contact reveal text can be copied from the original resume unless user requests masking.
+- 是否需要生成公开安全版本 PDF 简历，或直接链接 / 下载现有 PDF。
+- 后续是否需要部署到公开托管平台。
+- 除非用户要求脱敏，最终联系方式展开文本可以来自原始简历。

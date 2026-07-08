@@ -1,62 +1,63 @@
-# AI HR Online Resume Implementation Plan
+# AI HR 线上简历实现计划
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **给 agentic workers 的说明：** 必须使用子技能：推荐使用 `superpowers:subagent-driven-development`，或使用 `superpowers:executing-plans`，按任务逐项执行本计划。步骤使用 checkbox（`- [ ]`）语法，便于跟踪。
 
-**Goal:** Build a public, web-based AI HR resume under `/Users/mayiming/Desktop/开发/线上简历`.
+**目标：** 在 `/Users/mayiming/Desktop/开发/线上简历` 下构建一份公开版 Web AI HR 简历。
 
-**Architecture:** Use a Vite + React + TypeScript single-page app in the project root. Keep resume facts in structured data modules, render the page through focused components, and build charts with lightweight CSS/SVG instead of a heavy charting library.
+**架构：** 在项目根目录使用 Vite + React + TypeScript 构建单页应用。简历事实保存在结构化数据模块中，通过职责清晰的组件渲染页面，并用轻量 CSS/SVG 构建图表，避免引入重型图表库。
 
-**Tech Stack:** Vite, React, TypeScript, CSS, lucide-react, Vitest, Testing Library, loop-engineering project state files.
+**技术栈：** Vite、React、TypeScript、CSS、lucide-react、Vitest、Testing Library、loop-engineering 项目状态文件。
 
 ---
 
-## File Structure
+## 文件结构
 
-Create and modify only files under:
+只在以下目录下创建和修改文件：
 
 ```text
 /Users/mayiming/Desktop/开发/线上简历
 ```
 
-Planned files:
+计划文件：
 
-- `package.json`: npm scripts and dependencies.
-- `index.html`: Vite HTML entry.
-- `tsconfig.json`: TypeScript project settings.
-- `tsconfig.node.json`: TypeScript settings for Vite config.
-- `vite.config.ts`: Vite + React + Vitest configuration.
-- `src/main.tsx`: React entrypoint.
-- `src/App.tsx`: Page composition.
-- `src/styles.css`: Global responsive styling.
-- `src/data/resume.ts`: Approved resume facts and chart data.
-- `src/data/resume.test.ts`: Data calculation and content safety tests.
-- `src/components/Hero.tsx`: Command Center hero.
-- `src/components/Dashboard.tsx`: Delivery comparison section.
-- `src/components/FunnelChart.tsx`: Reusable funnel chart.
-- `src/components/CaseStudy.tsx`: Case detail sections.
-- `src/components/AIProjects.tsx`: DeerRecall and HR agent section.
-- `src/components/Toolchain.tsx`: AI Toolchain section.
-- `src/components/Timeline.tsx`: Condensed experience/education timeline.
-- `src/components/ContactPanel.tsx`: Contact reveal and copy controls.
-- `src/components/SectionNav.tsx`: Sticky section navigation.
-- `src/vite-env.d.ts`: Vite type declarations.
-- `docs/superpowers/plans/2026-07-07-ai-hr-resume-implementation.md`: This plan.
-- `STATE.md`: Update after each meaningful task.
-- `loop-run-log.md`: Append implementation and verification entries.
+- `package.json`：npm scripts 和依赖。
+- `index.html`：Vite HTML 入口。
+- `tsconfig.json`：TypeScript 项目配置。
+- `tsconfig.node.json`：Vite 配置使用的 TypeScript 设置。
+- `vite.config.ts`：Vite + React + Vitest 配置。
+- `src/main.tsx`：React 入口。
+- `src/App.tsx`：页面组合。
+- `src/styles.css`：全局响应式样式。
+- `src/data/resume.ts`：已批准的简历事实和图表数据。
+- `src/data/resume.test.ts`：数据计算与内容安全测试。
+- `src/components/Hero.tsx`：Command Center 首屏。
+- `src/components/Dashboard.tsx`：招聘交付对比区。
+- `src/components/FunnelChart.tsx`：可复用漏斗图。
+- `src/components/CaseStudy.tsx`：案例详情区。
+- `src/components/AIProjects.tsx`：DeerRecall 和 HR agent 区。
+- `src/components/Toolchain.tsx`：AI Toolchain 区。
+- `src/components/Timeline.tsx`：压缩经历 / 教育时间线。
+- `src/components/ContactPanel.tsx`：联系方式展开与复制控件。
+- `src/components/SectionNav.tsx`：粘性区块导航。
+- `src/vite-env.d.ts`：Vite 类型声明。
+- `docs/superpowers/plans/2026-07-07-ai-hr-resume-implementation.md`：本计划。
+- `STATE.md`：每个有意义任务后更新。
+- `loop-run-log.md`：追加实现和验证记录。
 
-## Task 1: Project Scaffold
+## 任务 1：项目脚手架
 
-**Files:**
-- Create: `package.json`
-- Create: `index.html`
-- Create: `tsconfig.json`
-- Create: `tsconfig.node.json`
-- Create: `vite.config.ts`
-- Create: `src/vite-env.d.ts`
-- Modify: `STATE.md`
-- Modify: `loop-run-log.md`
+**文件：**
 
-- [ ] **Step 1: Create `package.json`**
+- 创建：`package.json`
+- 创建：`index.html`
+- 创建：`tsconfig.json`
+- 创建：`tsconfig.node.json`
+- 创建：`vite.config.ts`
+- 创建：`src/vite-env.d.ts`
+- 修改：`STATE.md`
+- 修改：`loop-run-log.md`
+
+- [ ] **步骤 1：创建 `package.json`**
 
 ```json
 {
@@ -90,7 +91,7 @@ Planned files:
 }
 ```
 
-- [ ] **Step 2: Create `index.html`**
+- [ ] **步骤 2：创建 `index.html`**
 
 ```html
 <!doctype html>
@@ -111,9 +112,9 @@ Planned files:
 </html>
 ```
 
-- [ ] **Step 3: Create TypeScript and Vite config files**
+- [ ] **步骤 3：创建 TypeScript 和 Vite 配置文件**
 
-`tsconfig.json`:
+`tsconfig.json`：
 
 ```json
 {
@@ -139,7 +140,7 @@ Planned files:
 }
 ```
 
-`tsconfig.node.json`:
+`tsconfig.node.json`：
 
 ```json
 {
@@ -155,7 +156,7 @@ Planned files:
 }
 ```
 
-`vite.config.ts`:
+`vite.config.ts`：
 
 ```ts
 import { defineConfig } from "vite";
@@ -171,67 +172,68 @@ export default defineConfig({
 });
 ```
 
-`src/vite-env.d.ts`:
+`src/vite-env.d.ts`：
 
 ```ts
 /// <reference types="vite/client" />
 ```
 
-- [ ] **Step 4: Install dependencies**
+- [ ] **步骤 4：安装依赖**
 
-Run:
+运行：
 
 ```bash
 npm install
 ```
 
-Expected: `package-lock.json` is created and npm exits with code 0.
+预期：创建 `package-lock.json`，并且 npm 以 code 0 退出。
 
-- [ ] **Step 5: Verify scaffold**
+- [ ] **步骤 5：验证脚手架**
 
-Run:
+运行：
 
 ```bash
 npm run lint
 npm run build
 ```
 
-Expected: both commands fail only because `src/main.tsx` does not exist yet. If they fail for dependency or config reasons, fix the config before moving on.
+预期：两个命令只因为 `src/main.tsx` 尚不存在而失败。如果因为依赖或配置问题失败，先修复配置再继续。
 
-- [ ] **Step 6: Update loop state**
+- [ ] **步骤 6：更新 loop 状态**
 
-Append to `loop-run-log.md`:
+向 `loop-run-log.md` 追加：
 
 ```markdown
 | 2026-07-07 | scaffold | Created Vite/React/TypeScript scaffold files | 0 | pending app source |
 ```
 
-Update `STATE.md` Completed with:
+在 `STATE.md` 的“已完成”中添加：
 
 ```markdown
-- Created frontend scaffold metadata and configuration.
+- 已创建前端脚手架元数据和配置。
 ```
 
-- [ ] **Step 7: Commit**
+- [ ] **步骤 7：提交**
 
-Run:
+运行：
 
 ```bash
 git add package.json package-lock.json index.html tsconfig.json tsconfig.node.json vite.config.ts src/vite-env.d.ts STATE.md loop-run-log.md
 git commit -m "chore: scaffold AI HR resume app"
 ```
 
-## Task 2: Data Model and Data Tests
+## 任务 2：数据模型和数据测试
 
-**Files:**
-- Create: `src/data/resume.ts`
-- Create: `src/data/resume.test.ts`
-- Modify: `STATE.md`
-- Modify: `loop-run-log.md`
+**文件：**
 
-- [ ] **Step 1: Write data tests first**
+- 创建：`src/data/resume.ts`
+- 创建：`src/data/resume.test.ts`
+- 修改：`STATE.md`
+- 修改：`loop-run-log.md`
 
-Create `src/data/resume.test.ts`:
+- [ ] **步骤 1：先写数据测试**
+
+创建 `src/data/resume.test.ts`：
 
 ```ts
 import { describe, expect, it } from "vitest";
@@ -281,17 +283,17 @@ describe("resume data", () => {
 });
 ```
 
-- [ ] **Step 2: Run tests to verify failure**
+- [ ] **步骤 2：运行测试，确认失败**
 
-Run:
+运行：
 
 ```bash
 npm test
 ```
 
-Expected: FAIL because `src/data/resume.ts` does not exist.
+预期：失败，因为 `src/data/resume.ts` 还不存在。
 
-- [ ] **Step 3: Create `src/data/resume.ts`**
+- [ ] **步骤 3：创建 `src/data/resume.ts`**
 
 ```ts
 export type FunnelStep = {
@@ -427,37 +429,38 @@ export const publicPageText = [
 ].join(" ");
 ```
 
-- [ ] **Step 4: Run data tests**
+- [ ] **步骤 4：运行数据测试**
 
-Run:
+运行：
 
 ```bash
 npm test
 ```
 
-Expected: PASS.
+预期：通过。
 
-- [ ] **Step 5: Commit**
+- [ ] **步骤 5：提交**
 
-Run:
+运行：
 
 ```bash
 git add src/data/resume.ts src/data/resume.test.ts STATE.md loop-run-log.md
 git commit -m "test: add approved resume data model"
 ```
 
-## Task 3: App Shell and Hero
+## 任务 3：应用外壳和首屏
 
-**Files:**
-- Create: `src/main.tsx`
-- Create: `src/App.tsx`
-- Create: `src/components/Hero.tsx`
-- Create: `src/components/SectionNav.tsx`
-- Create: `src/styles.css`
+**文件：**
 
-- [ ] **Step 1: Create React entrypoint**
+- 创建：`src/main.tsx`
+- 创建：`src/App.tsx`
+- 创建：`src/components/Hero.tsx`
+- 创建：`src/components/SectionNav.tsx`
+- 创建：`src/styles.css`
 
-`src/main.tsx`:
+- [ ] **步骤 1：创建 React 入口**
+
+`src/main.tsx`：
 
 ```tsx
 import React from "react";
@@ -472,9 +475,9 @@ ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
 );
 ```
 
-- [ ] **Step 2: Create section navigation**
+- [ ] **步骤 2：创建区块导航**
 
-`src/components/SectionNav.tsx`:
+`src/components/SectionNav.tsx`：
 
 ```tsx
 import { Github, Mail, Radar } from "lucide-react";
@@ -515,9 +518,9 @@ export function SectionNav() {
 }
 ```
 
-- [ ] **Step 3: Create Command Center hero**
+- [ ] **步骤 3：创建 Command Center 首屏**
 
-`src/components/Hero.tsx`:
+`src/components/Hero.tsx`：
 
 ```tsx
 import { ArrowDown, Github, Mail, ShieldCheck } from "lucide-react";
@@ -569,9 +572,9 @@ export function Hero() {
 }
 ```
 
-- [ ] **Step 4: Create app composition**
+- [ ] **步骤 4：创建应用组合**
 
-`src/App.tsx`:
+`src/App.tsx`：
 
 ```tsx
 import { Hero } from "./components/Hero";
@@ -589,9 +592,9 @@ export function App() {
 }
 ```
 
-- [ ] **Step 5: Create initial CSS**
+- [ ] **步骤 5：创建初始 CSS**
 
-Create `src/styles.css` with command-center hero styles, responsive grid, stable metric cards, and no text overflow. The implementation must include:
+创建 `src/styles.css`，包含 Command Center 首屏样式、响应式网格、稳定指标卡片，以及无文本溢出。实现必须包含：
 
 ```css
 :root {
@@ -622,39 +625,40 @@ a {
 }
 ```
 
-- [ ] **Step 6: Run verification**
+- [ ] **步骤 6：运行验证**
 
-Run:
+运行：
 
 ```bash
 npm run lint
 npm run build
 ```
 
-Expected: PASS.
+预期：通过。
 
-- [ ] **Step 7: Commit**
+- [ ] **步骤 7：提交**
 
-Run:
+运行：
 
 ```bash
 git add src/main.tsx src/App.tsx src/components/Hero.tsx src/components/SectionNav.tsx src/styles.css
 git commit -m "feat: build command center hero"
 ```
 
-## Task 4: Dashboard, Funnels, Cases, and Projects
+## 任务 4：Dashboard、漏斗图、案例和项目区
 
-**Files:**
-- Create: `src/components/FunnelChart.tsx`
-- Create: `src/components/Dashboard.tsx`
-- Create: `src/components/CaseStudy.tsx`
-- Create: `src/components/AIProjects.tsx`
-- Modify: `src/App.tsx`
-- Modify: `src/styles.css`
+**文件：**
 
-- [ ] **Step 1: Build reusable funnel chart**
+- 创建：`src/components/FunnelChart.tsx`
+- 创建：`src/components/Dashboard.tsx`
+- 创建：`src/components/CaseStudy.tsx`
+- 创建：`src/components/AIProjects.tsx`
+- 修改：`src/App.tsx`
+- 修改：`src/styles.css`
 
-`src/components/FunnelChart.tsx`:
+- [ ] **步骤 1：构建可复用漏斗图**
+
+`src/components/FunnelChart.tsx`：
 
 ```tsx
 import type { FunnelStep } from "../data/resume";
@@ -686,9 +690,9 @@ export function FunnelChart({ steps, tone }: FunnelChartProps) {
 }
 ```
 
-- [ ] **Step 2: Build dashboard**
+- [ ] **步骤 2：构建 dashboard**
 
-`src/components/Dashboard.tsx`:
+`src/components/Dashboard.tsx`：
 
 ```tsx
 import { Activity, Clock, Percent, Users } from "lucide-react";
@@ -744,9 +748,9 @@ export function Dashboard() {
 }
 ```
 
-- [ ] **Step 3: Build case study and AI projects components**
+- [ ] **步骤 3：构建案例和 AI 项目组件**
 
-`src/components/CaseStudy.tsx`:
+`src/components/CaseStudy.tsx`：
 
 ```tsx
 import { BrainCircuit, CheckCircle2 } from "lucide-react";
@@ -805,7 +809,7 @@ export function CaseStudy() {
 }
 ```
 
-`src/components/AIProjects.tsx`:
+`src/components/AIProjects.tsx`：
 
 ```tsx
 import { Bot, Workflow } from "lucide-react";
@@ -842,7 +846,7 @@ export function AIProjects() {
 }
 ```
 
-- [ ] **Step 4: Wire sections into `App.tsx`**
+- [ ] **步骤 4：将区块接入 `App.tsx`**
 
 ```tsx
 import { AIProjects } from "./components/AIProjects";
@@ -866,9 +870,9 @@ export function App() {
 }
 ```
 
-- [ ] **Step 5: Extend CSS**
+- [ ] **步骤 5：扩展 CSS**
 
-Add responsive styles for:
+为以下选择器添加响应式样式：
 
 - `.section`
 - `.section-heading`
@@ -883,11 +887,11 @@ Add responsive styles for:
 - `.project-card`
 - `.tag-list`
 
-Use fixed minimum heights and responsive grid tracks so cards do not resize unpredictably.
+使用固定最小高度和响应式 grid track，避免卡片尺寸不可预测地跳动。
 
-- [ ] **Step 6: Verify**
+- [ ] **步骤 6：验证**
 
-Run:
+运行：
 
 ```bash
 npm test
@@ -895,31 +899,32 @@ npm run lint
 npm run build
 ```
 
-Expected: PASS.
+预期：通过。
 
-- [ ] **Step 7: Commit**
+- [ ] **步骤 7：提交**
 
-Run:
+运行：
 
 ```bash
 git add src/App.tsx src/components/FunnelChart.tsx src/components/Dashboard.tsx src/components/CaseStudy.tsx src/components/AIProjects.tsx src/styles.css
 git commit -m "feat: add recruiting dashboard and case studies"
 ```
 
-## Task 5: Toolchain, Timeline, Contact Reveal, and Final Verification
+## 任务 5：Toolchain、Timeline、联系方式展开和最终验证
 
-**Files:**
-- Create: `src/components/Toolchain.tsx`
-- Create: `src/components/Timeline.tsx`
-- Create: `src/components/ContactPanel.tsx`
-- Modify: `src/App.tsx`
-- Modify: `src/styles.css`
-- Modify: `STATE.md`
-- Modify: `loop-run-log.md`
+**文件：**
 
-- [ ] **Step 1: Build Toolchain**
+- 创建：`src/components/Toolchain.tsx`
+- 创建：`src/components/Timeline.tsx`
+- 创建：`src/components/ContactPanel.tsx`
+- 修改：`src/App.tsx`
+- 修改：`src/styles.css`
+- 修改：`STATE.md`
+- 修改：`loop-run-log.md`
 
-`src/components/Toolchain.tsx`:
+- [ ] **步骤 1：构建 Toolchain**
+
+`src/components/Toolchain.tsx`：
 
 ```tsx
 import { Code2, DatabaseZap, GitBranch, Sparkles } from "lucide-react";
@@ -962,9 +967,9 @@ export function Toolchain() {
 }
 ```
 
-- [ ] **Step 2: Build timeline**
+- [ ] **步骤 2：构建 timeline**
 
-`src/components/Timeline.tsx`:
+`src/components/Timeline.tsx`：
 
 ```tsx
 import { GraduationCap, Route } from "lucide-react";
@@ -997,9 +1002,9 @@ export function Timeline() {
 }
 ```
 
-- [ ] **Step 3: Build contact reveal**
+- [ ] **步骤 3：构建联系方式展开**
 
-`src/components/ContactPanel.tsx`:
+`src/components/ContactPanel.tsx`：
 
 ```tsx
 import { Check, Copy, Github, Mail, MessageCircle, Phone } from "lucide-react";
@@ -1061,7 +1066,7 @@ export function ContactPanel() {
 }
 ```
 
-- [ ] **Step 4: Wire final sections into `App.tsx`**
+- [ ] **步骤 4：将最终区块接入 `App.tsx`**
 
 ```tsx
 import { AIProjects } from "./components/AIProjects";
@@ -1091,9 +1096,9 @@ export function App() {
 }
 ```
 
-- [ ] **Step 5: Extend CSS for final sections**
+- [ ] **步骤 5：为最终区块扩展 CSS**
 
-Add styles for:
+为以下选择器添加样式：
 
 - `.toolchain`
 - `.tool-list`
@@ -1107,11 +1112,11 @@ Add styles for:
 - `.contact-actions`
 - `.contact-list`
 
-Ensure buttons have icons and text, stable heights, and no overflow at mobile widths.
+确保按钮包含图标和文本，高度稳定，并且在移动端宽度下不溢出。
 
-- [ ] **Step 6: Run full automated verification**
+- [ ] **步骤 6：运行完整自动化验证**
 
-Run:
+运行：
 
 ```bash
 npm test
@@ -1120,68 +1125,68 @@ npm run build
 rg -n "DeerCall|DeepSeek|Manus" src index.html
 ```
 
-Expected:
+预期：
 
-- `npm test`: PASS.
-- `npm run lint`: PASS.
-- `npm run build`: PASS.
-- `rg`: no matches.
+- `npm test`：通过。
+- `npm run lint`：通过。
+- `npm run build`：通过。
+- `rg`：没有匹配结果。
 
-- [ ] **Step 7: Run browser verification**
+- [ ] **步骤 7：运行浏览器验证**
 
-Run local server:
+启动本地服务器：
 
 ```bash
 npm run dev
 ```
 
-Use browser verification on:
+使用浏览器验证：
 
-- Desktop viewport.
-- Mobile viewport.
-- Contact reveal interaction.
-- Navigation anchors.
+- 桌面端 viewport。
+- 移动端 viewport。
+- 联系方式展开交互。
+- 导航锚点。
 
-Expected:
+预期：
 
-- Hero is dark Command Center style.
-- Body is light Executive Portfolio style.
-- Raw contact details are not visible before clicking contact reveal.
-- Contact details become visible after clicking.
-- Funnel data matches the design spec.
+- 首屏是深色 Command Center 风格。
+- 主体是浅色 Executive Portfolio 风格。
+- 点击联系方式展开前，原始联系方式不可见。
+- 点击后联系方式可见。
+- 漏斗数据与设计规格一致。
 
-- [ ] **Step 8: Update loop state and commit**
+- [ ] **步骤 8：更新 loop 状态并提交**
 
-Append to `loop-run-log.md`:
+向 `loop-run-log.md` 追加：
 
 ```markdown
 | 2026-07-07 | verification | Ran tests, lint, build, forbidden-term scan, desktop and mobile browser review | 0 | ready for user review |
 ```
 
-Update `STATE.md` Completed with:
+在 `STATE.md` 的“已完成”中添加：
 
 ```markdown
-- Implemented public AI HR resume web app.
-- Verified data tests, build, forbidden-term scan, and browser rendering.
+- 已实现公开版 AI HR 简历 Web 应用。
+- 已验证数据测试、构建、禁用词扫描和浏览器渲染。
 ```
 
-Commit:
+提交：
 
 ```bash
 git add src package.json package-lock.json index.html tsconfig.json tsconfig.node.json vite.config.ts STATE.md loop-run-log.md
 git commit -m "feat: complete public AI HR resume"
 ```
 
-## Self-Review
+## 自检
 
-- Spec coverage:
-  - A+B hybrid visual direction is covered by Tasks 3-5.
-  - ForentX and Beijing Jianzhi chart data is covered by Task 2 and Task 4.
-  - Contact reveal privacy is covered by Task 2 tests and Task 5 component.
-  - DeerRecall / HR agent naming is covered by Task 2 data and forbidden-term scan.
-  - AI Toolchain without DeepSeek/Manus is covered by Task 2 tests and Task 5 component.
-  - Loop-engineering state and constraints are covered by existing scaffold plus Task state updates.
-- Placeholder scan:
-  - No TBD/TODO placeholders remain.
-- Type consistency:
-  - `FunnelStep`, `CaseStudy`, `caseStudies`, `metrics`, `aiProjects`, `aiToolchain`, `timeline`, and `contact` names are defined in Task 2 and reused consistently.
+- 规格覆盖：
+  - A+B 混合视觉方向由任务 3-5 覆盖。
+  - ForentX 和北京鉴智机器人图表数据由任务 2 和任务 4 覆盖。
+  - 联系方式展开隐私由任务 2 测试和任务 5 组件覆盖。
+  - DeerRecall / HR agent 命名由任务 2 数据和禁用词扫描覆盖。
+  - 不包含 DeepSeek/Manus 的 AI Toolchain 由任务 2 测试和任务 5 组件覆盖。
+  - Loop-engineering 状态和约束由现有脚手架与任务状态更新覆盖。
+- 占位符扫描：
+  - 不存在 TBD/TODO 占位符。
+- 类型一致性：
+  - `FunnelStep`、`CaseStudy`、`caseStudies`、`metrics`、`aiProjects`、`aiToolchain`、`timeline` 和 `contact` 均在任务 2 中定义，并在后续任务中保持一致使用。
