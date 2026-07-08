@@ -60,11 +60,13 @@ export function Hero() {
         <div className="hero-copy">
           <p className="eyebrow hero-animate">AI Recruiting Command Center</p>
           <h1 className="hero-animate">
-            马一鸣 · <span className="nowrap">AI-native</span> Recruiting Lead
+            <span className="hero-name">马一鸣 · Tim</span>
+            <span className="hero-role">AI-native Recruiting Lead</span>
           </h1>
           <p className="hero-subtitle hero-animate">AI 型招聘负责人｜技术招聘、海外团队、招聘自动化强交付</p>
           <p className="hero-statement hero-animate">
-            把 AI 嵌入招聘漏斗、候选人评估、Offer 流程与入职自动化，在 AI / 研发 / 海外岗位中完成可量化交付。
+            把 AI 嵌入招聘漏斗、候选人评估、Offer 流程与入职自动化等 · Vibe Coding重度使用者 · AI / 研发 /
+            海外岗位中完成高质量的可量化交付
           </p>
           <div className="workflow-strip hero-animate" aria-label="AI 招聘工作流">
             {workflowSteps.slice(0, 6).map((step) => (

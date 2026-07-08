@@ -42,6 +42,16 @@ describe("resume data", () => {
     }
   });
 
+  it("uses the approved hero identity and statement copy", () => {
+    expect(publicPageText).toContain("马一鸣 · Tim");
+    expect(publicPageText).toContain("AI-native Recruiting Lead");
+    expect(publicPageText).toContain(
+      "把 AI 嵌入招聘漏斗、候选人评估、Offer 流程与入职自动化等 · Vibe Coding重度使用者 · AI / 研发 / 海外岗位中完成高质量的可量化交付",
+    );
+    expect(publicPageText).not.toContain("马一鸣 · AI-native Recruiting Lead");
+    expect(publicPageText).not.toContain("在 AI / 研发 / 海外岗位中完成可量化交付。");
+  });
+
   it("stores full contact details only in the contact data object", () => {
     expect(contact.email).toContain("@");
     expect(contact.phone).toMatch(/^136/);

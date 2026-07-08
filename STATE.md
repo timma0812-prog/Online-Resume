@@ -13,7 +13,8 @@
 这份简历应将他定位为：
 
 ```text
-马一鸣 · AI-native Recruiting Lead
+马一鸣 · Tim
+AI-native Recruiting Lead
 AI 型招聘负责人｜技术招聘、海外团队、招聘自动化强交付
 ```
 

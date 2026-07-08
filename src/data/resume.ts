@@ -141,9 +141,10 @@ export const timeline = [
 ];
 
 export const publicPageText = [
-  "马一鸣 · AI-native Recruiting Lead",
+  "马一鸣 · Tim",
+  "AI-native Recruiting Lead",
   "AI 型招聘负责人｜技术招聘、海外团队、招聘自动化强交付",
-  "把 AI 嵌入招聘漏斗、候选人评估、Offer 流程与入职自动化，在 AI / 研发 / 海外岗位中完成可量化交付。",
+  "把 AI 嵌入招聘漏斗、候选人评估、Offer 流程与入职自动化等 · Vibe Coding重度使用者 · AI / 研发 / 海外岗位中完成高质量的可量化交付",
   ...metrics.hero.map((item) => `${item.value} ${item.label}`),
   ...caseStudies.flatMap((item) => [
     item.title,
