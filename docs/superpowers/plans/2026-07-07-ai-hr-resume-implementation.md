@@ -6,7 +6,15 @@
 
 **架构：** 在项目根目录使用 Vite + React + TypeScript 构建单页应用。简历事实保存在结构化数据模块中，通过职责清晰的组件渲染页面，并用轻量 CSS/SVG 构建图表，避免引入重型图表库。
 
-**技术栈：** Vite、React、TypeScript、CSS、lucide-react、Vitest、Testing Library、loop-engineering 项目状态文件。
+**技术栈：** Vite、React、TypeScript、CSS、lucide-react、GSAP、@gsap/react、Vitest、Testing Library、loop-engineering 项目状态文件。
+
+**2026-07-08 更新：Trionn / GSAP 实现边界**
+
+- 视觉方向升级为 `AI SaaS dark dashboard shell`：首屏用深色 Command Center 抓眼，主体用可读的 Executive Portfolio 承载招聘交付。
+- 动效参考 Trionn 的沉浸式深色首屏、SVG 线条绘制、分层进入、滚动揭示和 CTA hover，但只复现交互语言，不复制资产、代码、字体、视频或外链。
+- 运行时代码禁止依赖 `trionn.com` 或任何 Trionn 静态资源，避免 403、跨域和版权风险。
+- GSAP 动画只作用于本地 DOM / SVG，限制为 `transform`、`opacity`、SVG stroke 和 CSS 变量；必须支持 `prefers-reduced-motion`。
+- 子 agent 可并行做动效拆解、数据隐私核对、视觉 QA；实现型改动需按模块分批整合，避免多个 agent 同时改同一文件。
 
 ---
 
@@ -31,6 +39,8 @@
 - `src/data/resume.ts`：已批准的简历事实和图表数据。
 - `src/data/resume.test.ts`：数据计算与内容安全测试。
 - `src/components/Hero.tsx`：Command Center 首屏。
+- `src/components/SignalField.tsx`：首屏本地 SVG 信号线和节点脉冲。
+- `src/components/AnimatedSection.tsx`：GSAP ScrollTrigger 区块进入封装。
 - `src/components/Dashboard.tsx`：招聘交付对比区。
 - `src/components/FunnelChart.tsx`：可复用漏斗图。
 - `src/components/CaseStudy.tsx`：案例详情区。
@@ -39,6 +49,7 @@
 - `src/components/Timeline.tsx`：压缩经历 / 教育时间线。
 - `src/components/ContactPanel.tsx`：联系方式展开与复制控件。
 - `src/components/SectionNav.tsx`：粘性区块导航。
+- `src/components/ContactPanel.test.tsx`：联系方式默认隐藏与展开测试。
 - `src/vite-env.d.ts`：Vite 类型声明。
 - `docs/superpowers/plans/2026-07-07-ai-hr-resume-implementation.md`：本计划。
 - `STATE.md`：每个有意义任务后更新。
@@ -73,7 +84,9 @@
     "test:watch": "vitest"
   },
   "dependencies": {
+    "@gsap/react": "^2.1.2",
     "@vitejs/plugin-react": "^5.0.0",
+    "gsap": "^3.15.0",
     "lucide-react": "^0.468.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
@@ -571,6 +584,14 @@ export function Hero() {
   );
 }
 ```
+
+- [ ] **步骤 3a：创建本地信号动效组件**
+
+创建 `src/components/SignalField.tsx`，使用本地 SVG 绘制扫描线、节点、路径和数据脉冲。组件不得引用外部图片、视频、脚本或 `trionn.com` 链接。
+
+- [ ] **步骤 3b：创建 GSAP 滚动封装**
+
+创建 `src/components/AnimatedSection.tsx`，用 `@gsap/react` 和 `ScrollTrigger` 对 section 进行渐入上移。组件必须检测 `prefers-reduced-motion`，禁用动效时直接显示内容。
 
 - [ ] **步骤 4：创建应用组合**
 
@@ -1132,6 +1153,14 @@ rg -n "DeerCall|DeepSeek|Manus" src index.html
 - `npm run build`：通过。
 - `rg`：没有匹配结果。
 
+继续运行：
+
+```bash
+rg -n "trionn.com|cdn.trionn|DeerCall|DeepSeek|Manus" src index.html package.json
+```
+
+预期：没有匹配结果。
+
 - [ ] **步骤 7：运行浏览器验证**
 
 启动本地服务器：
@@ -1185,6 +1214,7 @@ git commit -m "feat: complete public AI HR resume"
   - 联系方式展开隐私由任务 2 测试和任务 5 组件覆盖。
   - DeerRecall / HR agent 命名由任务 2 数据和禁用词扫描覆盖。
   - 不包含 DeepSeek/Manus 的 AI Toolchain 由任务 2 测试和任务 5 组件覆盖。
+  - Trionn 风格动效由 GSAP、本地 SVG 信号场和浏览器截图验证覆盖；运行时外链风险由 `trionn.com` 扫描覆盖。
   - Loop-engineering 状态和约束由现有脚手架与任务状态更新覆盖。
 - 占位符扫描：
   - 不存在 TBD/TODO 占位符。
