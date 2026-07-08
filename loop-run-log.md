@@ -33,3 +33,17 @@
   "outcome": "report-only"
 }
 ```
+
+```json
+{
+  "run_id": "2026-07-08T13:45:00+08:00",
+  "pattern": "scaffold",
+  "duration_s": 600,
+  "items_found": 1,
+  "actions_taken": 3,
+  "escalations": 0,
+  "tokens_estimate": 70000,
+  "outcome": "fix-proposed",
+  "notes": "创建 Vite/React/TypeScript/GSAP 脚手架；修复 Vitest 与 Vite 版本类型冲突；build 当前等待 src/main.tsx。"
+}
+```

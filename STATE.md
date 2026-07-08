@@ -1,6 +1,6 @@
 # Loop 状态 — AI HR 线上简历
 
-最近运行：2026-07-07 15:35 Asia/Shanghai
+最近运行：2026-07-08 13:45 Asia/Shanghai
 
 ## 当前目标
 
@@ -23,11 +23,14 @@ AI 型招聘负责人｜技术招聘、海外团队、招聘自动化强交付
 - 已将本文件夹初始化为独立 Git 仓库。
 - 已运行 `npx @cobusgreyling/loop-init . --pattern daily-triage --tool codex`。
 - 已用项目专用的范围和 gate 替换通用 loop 模板内容。
+- 已创建 Vite + React + TypeScript + GSAP 前端脚手架元数据和配置。
+- 已将 Vitest 升级到兼容 Vite 6 的版本，消除配置类型冲突。
 
 ## 高优先级
 
 - 在 `docs/superpowers/plans/` 下创建实现计划。
 - 只在本文件夹内创建前端项目脚手架。
+- 创建 `src/main.tsx`、页面组件和样式，补齐当前 Vite 入口。
 - 构建 A+B 混合视觉方向：
   - Command Center 首屏。
   - Executive Portfolio 主体。
