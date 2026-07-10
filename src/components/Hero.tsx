@@ -49,6 +49,27 @@ export function Hero() {
           },
           "-=0.65",
         );
+
+      const element = scope.current;
+      if (!element) {
+        return;
+      }
+
+      const moveX = gsap.quickTo(".hero-depth-field", "x", { duration: 0.7, ease: "power3.out" });
+      const moveY = gsap.quickTo(".hero-depth-field", "y", { duration: 0.7, ease: "power3.out" });
+      const rotatePanel = gsap.quickTo(".hero-panel", "rotateY", { duration: 0.7, ease: "power3.out" });
+
+      const onPointerMove = (event: PointerEvent) => {
+        const rect = element.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width - 0.5;
+        const y = (event.clientY - rect.top) / rect.height - 0.5;
+        moveX(x * 22);
+        moveY(y * 16);
+        rotatePanel(x * 3.2);
+      };
+
+      element.addEventListener("pointermove", onPointerMove);
+      return () => element.removeEventListener("pointermove", onPointerMove);
     },
     { scope },
   );
@@ -56,6 +77,13 @@ export function Hero() {
   return (
     <section className="hero" id="top" ref={scope}>
       <SignalField />
+      <div className="hero-depth-field hero-animate" aria-hidden="true">
+        <span className="depth-line line-a" />
+        <span className="depth-line line-b" />
+        <span className="depth-ring ring-a" />
+        <span className="depth-ring ring-b" />
+        <span className="depth-crosshair" />
+      </div>
       <div className="hero-grid">
         <div className="hero-copy">
           <p className="eyebrow hero-animate">AI Recruiting Command Center</p>

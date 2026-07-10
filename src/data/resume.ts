@@ -19,6 +19,18 @@ export type CaseStudy = {
   aiInvolvement: string[];
 };
 
+export type ProjectScreenshot = {
+  src: string;
+  alt: string;
+};
+
+export type AIProject = {
+  name: string;
+  description: string;
+  tags: string[];
+  screenshot: ProjectScreenshot;
+};
+
 const joinContact = (parts: string[], separator = "") => parts.join(separator);
 
 export const contact = {
@@ -109,16 +121,24 @@ export const caseStudies: CaseStudy[] = [
   },
 ];
 
-export const aiProjects = [
+export const aiProjects: AIProject[] = [
   {
     name: "DeerRecall",
     description: "AI 招聘工作台，聚焦人才召回、简历搜选、AI 识别与分析，辅助 HR 决策。",
     tags: ["人才召回", "简历分析", "候选人画像"],
+    screenshot: {
+      src: "/project-screenshots/deerrecall.png",
+      alt: "DeerRecall 项目截图预览",
+    },
   },
   {
     name: "HR agent",
     description: "内部 HR agent，覆盖 Offer 流程、审批字段、邮件模板、AI 助手和入职动作。",
     tags: ["Offer 自动化", "审批字段", "入职流程"],
+    screenshot: {
+      src: "/project-screenshots/ai-hr-agent.png",
+      alt: "AI HR agent 项目截图预览",
+    },
   },
 ];
 

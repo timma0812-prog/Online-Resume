@@ -11,7 +11,7 @@ export function FunnelChart({ steps, tone = "light" }: FunnelChartProps) {
   return (
     <div className={`funnel-chart ${tone}`} aria-label="招聘漏斗图">
       {steps.map((step, index) => {
-        const width = `${Math.max((step.value / max) * 100, 12)}%`;
+        const width = `${(step.value / max) * 100}%`;
         return (
           <div className="funnel-step" key={step.label}>
             <div className="funnel-meta">
@@ -19,7 +19,7 @@ export function FunnelChart({ steps, tone = "light" }: FunnelChartProps) {
               <strong>{step.value}</strong>
             </div>
             <div className="funnel-track">
-              <div className="funnel-bar" style={{ width }} />
+              <div className="funnel-bar" style={{ width, minWidth: step.value > 0 ? "8px" : 0 }} />
             </div>
             <small>
               {index + 1}. {step.note}
